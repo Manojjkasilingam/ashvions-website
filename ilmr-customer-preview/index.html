@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ILMR Verify — Customer Account (Preview) | Institute of Land Management and Research</title>
+<style>
+:root{--g:#06231b;--g2:#0d5c43;--gold:#d4af37;--gold2:#f0d47a;--maroon:#7a1f1f;--ivory:#f7f5ee;--ink:#101613;--mut:#5b665f;--line:#e6e1d2;--blue:#175cd3;--amber:#b54708}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--ivory);color:var(--ink)}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.left{background:linear-gradient(160deg,#041a13,#0a3a2b 60%,#123f2c);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;font-weight:900;border-radius:999px;padding:6px 13px;font-size:11px;letter-spacing:.08em;width:fit-content}
+.left h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:18px 0}
+.left h1 em{color:var(--gold2);font-style:normal}.left p{color:#dcebe2;line-height:1.7;max-width:520px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:560px}
+.trust div{background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:14px;font-size:13.5px;line-height:1.55}.trust b{display:block;font-size:15px}
+.right{display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vw,52px)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3.4vw,38px);width:100%;max-width:480px;box-shadow:0 24px 60px #06231b14}
+.panel h2{margin:0;font-size:27px;letter-spacing:-.02em}.panel .sub{color:var(--mut);line-height:1.65}
+label{font-weight:800;font-size:13.5px;display:block;margin:18px 0 7px}
+input,select{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;background:#fff;color:var(--ink)}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font-weight:900;font-size:16px;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;margin-top:18px}
+.btn.alt{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.small{color:var(--mut);font-size:13px;line-height:1.65;text-align:center}
+.lang{display:flex;gap:8px;margin-top:14px}.lang button{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:850;cursor:pointer}.lang button.on{background:var(--g);color:#fff;border-color:var(--g)}
+/* account */
+#account{display:none;max-width:1240px;margin:auto;padding:24px clamp(14px,3vw,36px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top h1{margin:0;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em}.top p{color:var(--mut);margin:5px 0 0}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 17px;font-weight:850;cursor:pointer}.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:850}
+.p-rev{background:#fef0c7;color:var(--amber)}.p-done{background:#e6f4ea;color:var(--g2)}.p-law{background:#fde8e8;color:var(--maroon)}
+.tl{margin-top:8px}.ev{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev .ic{width:38px;height:38px;border-radius:12px;background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center}
+.ev b{font-size:15px}.ev p{margin:2px 0 0;color:var(--mut);font-size:13.5px;line-height:1.6}
+.doc{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.doc .ic{width:42px;height:42px;border-radius:12px;background:#fde8e8;display:grid;place-items:center;font-weight:900;color:var(--maroon);font-size:12px}
+.doc small{color:var(--mut);display:block}.doc .act{margin-left:auto;font-weight:850;color:var(--g2);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px}.kpi b{font-size:29px;display:block;letter-spacing:-.03em;color:var(--g2)}.kpi span{color:var(--mut);font-size:13px;font-weight:700}
+.screen{display:none}.screen.on{display:block}
+footer{color:var(--mut);text-align:center;padding:22px;font-size:13px}
+</style></head><body>
+<div class="wrap" id="login">
+<section class="left"><span class="badge">PREVIEW — SAMPLE ACCOUNT</span>
+<h1>Your land.<br>Your documents.<br><em>Your account.</em></h1>
+<p>Institute of Land Management and Research · Sign in with your mobile number. No password to remember, no papers lost in chat threads.</p>
+<div class="trust">
+<div><b>🔒 Private vault</b>Only you and your assigned expert see your documents.</div>
+<div><b>📱 WhatsApp updates</b>Every case movement reaches your phone.</div>
+<div><b>👨‍👩‍👧 Family viewers</b>Parents or spouse see the same report, with your permission.</div>
+<div><b>🧾 Clean receipts</b>Every payment, GST receipt and refund in one place.</div>
+</div></section>
+<section class="right"><div class="panel">
+<h2 id="h">Welcome back</h2>
+<p class="sub" id="sub">Enter your mobile number. We will send a 6-digit OTP on SMS / WhatsApp.</p>
+<div class="lang"><button class="on" id="len" onclick="lang('en')">English</button><button id="lta" onclick="lang('ta')">தமிழ்</button></div>
+<label id="lm">Mobile number</label>
+<input id="mobile" placeholder="+91 98XXX XXXXX" inputmode="tel" value="+91 98765 43210">
+<button class="btn" id="sendBtn" onclick="sendOtp()">Send OTP</button>
+<div id="otpBox" style="display:none">
+<label id="lo">Enter 6-digit OTP <span style="color:var(--mut);font-weight:600">(preview: any 6 digits)</span></label>
+<input id="otp" placeholder="• • • • • •" inputmode="numeric" maxlength="6" style="letter-spacing:.55em;text-align:center;font-size:21px">
+<button class="btn" onclick="verify()">Verify &amp; open my account</button></div>
+<p class="small">Browsing and the free checklist need no sign-in.<br>Sign-in protects your documents, reports and payments.</p>
+<p class="small">Need help? Call ILMR <b>+91 90030 92899</b><br>Mon–Fri 10:30am–4:30pm · Tamil &amp; English</p>
+</div></section></div>
+
+<div id="account">
+<div class="top"><div><h1>Vanakkam, Kavitha 🙏</h1><p>Your ILMR Verify account · +91 98765 43210 · Tamil + English</p></div>
+<button class="btn alt" style="width:auto;margin:0" onclick="location.reload()">Sign out</button></div>
+<div class="kpis">
+<div class="kpi"><b>2</b><span>Active cases</span></div>
+<div class="kpi"><b>1</b><span>Report ready</span></div>
+<div class="kpi"><b>7</b><span>Documents in vault</span></div>
+<div class="kpi"><b>₹4,998</b><span>Paid · receipts saved</span></div></div>
+<div class="tabs">
+<button class="on" onclick="tab('cases',this)">My Cases</button>
+<button onclick="tab('docs',this)">Document Vault</button>
+<button onclick="tab('reports',this)">Reports</button>
+<button onclick="tab('payments',this)">Payments</button>
+<button onclick="tab('family',this)">Family Viewers</button></div>
+
+<section class="screen on" id="cases">
+<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><b style="font-size:19px">ILMR-1042 · Plot purchase, Coimbatore</b><p style="color:var(--mut);margin:4px 0">Document review · Survey No. 214/2 · Submitted yesterday</p></div><span class="pill p-rev">Expert review · report by tomorrow</span></div>
+<div class="tl">
+<div class="ev"><div class="ic">📩</div><div><b>Documents received</b><p>Patta, EC, FMB and deed in your private vault. Consent recorded.</p></div></div>
+<div class="ev"><div class="ic">💳</div><div><b>Payment confirmed — ₹1,499</b><p>UPI payment and GST receipt saved under Payments.</p></div></div>
+<div class="ev"><div class="ic">👤</div><div><b>Expert assigned</b><p>Land Records Expert B (Tamil) is reviewing. You will get a WhatsApp update when the report is ready.</p></div></div>
+<div class="ev"><div class="ic">📞</div><div><b>Next: expert call</b><p>Choose a time after your report arrives. Family viewers can join.</p></div></div>
+</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><b style="font-size:19px">ILMR-0987 · Father’s Patta transfer</b><p style="color:var(--mut);margin:4px 0">Consultation · Erode · Checklist in progress</p></div><span class="pill p-law">Advocate path confirmed</span></div>
+<p style="color:var(--mut);line-height:1.65">Your step-by-step checklist is ready. Next step: legal-heir certificate. We will remind you monthly until mutation completes — this case will not go cold.</p></div>
+</section>
+
+<section class="screen" id="docs"><div class="card"><b style="font-size:19px">Your private vault</b>
+<p style="color:var(--mut);line-height:1.65">Encrypted storage. Only you and your assigned expert can open these. Download links expire in 10 minutes.</p>
+<div class="doc"><div class="ic">PDF</div><div><b>Patta — Survey No. 214/2</b><small>Uploaded yesterday · seen by Expert B</small></div><span class="act">View</span></div>
+<div class="doc"><div class="ic">PDF</div><div><b>Encumbrance Certificate (13 years)</b><small>Uploaded yesterday · seen by Expert B</small></div><span class="act">View</span></div>
+<div class="doc"><div class="ic">IMG</div><div><b>FMB sketch</b><small>Photo upload · clear and readable</small></div><span class="act">View</span></div>
+<div class="doc"><div class="ic">PDF</div><div><b>Sale deed copy</b><small>Uploaded yesterday</small></div><span class="act">View</span></div>
+<button class="btn" style="max-width:320px" onclick="alert('Preview only — upload opens in the live account.')">+ Upload document</button></div></section>
+
+<section class="screen" id="reports"><div class="grid">
+<div class="card"><span class="pill p-done">Ready</span><h3>Consultation response — ILMR-0987</h3><p style="color:var(--mut);line-height:1.65">Inheritance path, documents needed, offices and order of steps, in Tamil + English.</p><button class="btn">Read report</button></div>
+<div class="card"><span class="pill p-rev">In review</span><h3>Verification report — ILMR-1042</h3><p style="color:var(--mut);line-height:1.65">Patta, EC, FMB and deed cross-check. Expected by tomorrow, 4:30pm.</p><button class="btn alt">Notify me on WhatsApp ✓</button></div>
+</div></section>
+
+<section class="screen" id="payments"><div class="card"><b style="font-size:19px">Payments &amp; receipts</b>
+<div class="doc"><div class="ic">₹</div><div><b>Document review — ILMR-1042</b><small>UPI · yesterday · GST receipt ILMR/2027/1042</small></div><span class="act">₹1,499</span></div>
+<div class="doc"><div class="ic">₹</div><div><b>Consultation — ILMR-0987</b><small>UPI · last week · GST receipt ILMR/2027/0987</small></div><span class="act">₹1,999</span></div>
+<div class="doc"><div class="ic">₹</div><div><b>Advocate path review</b><small>Card · last week · receipt saved</small></div><span class="act">₹1,500</span></div>
+<p style="color:var(--mut);line-height:1.65">Refund and reschedule rules are shown before every payment. No hidden charges, ever.</p></div></section>
+
+<section class="screen" id="family"><div class="card"><b style="font-size:19px">Family viewers</b>
+<p style="color:var(--mut);line-height:1.65">Land decisions are family decisions. People you add see the same cases and reports — never your payments unless you allow it.</p>
+<div class="doc"><div class="ic">👨</div><div><b>Appa — R. Rajendran</b><small>Can view cases + reports · Tamil</small></div><span class="act">Manage</span></div>
+<div class="doc"><div class="ic">👩</div><div><b>Amma — R. Selvi</b><small>Can view cases + reports · Tamil</small></div><span class="act">Manage</span></div>
+<button class="btn" style="max-width:320px" onclick="alert('Preview only — family invites open in the live account.')">+ Add family viewer</button></div></section>
+</div>
+<footer>ILMR Verify Customer Preview · Institute of Land Management and Research, Coimbatore · Sample account only</footer>
+<script>
+const $=id=>document.getElementById(id);
+function lang(l){$('len').classList.toggle('on',l==='en');$('lta').classList.toggle('on',l==='ta');
+ if(l==='ta'){$('h').textContent='மீண்டும் வரவேற்கிறோம்';$('sub').textContent='உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள். SMS / WhatsApp-இல் 6 இலக்க OTP அனுப்புவோம்.';$('lm').textContent='மொபைல் எண்';$('sendBtn').textContent='OTP அனுப்பு';}
+ else{$('h').textContent='Welcome back';$('sub').textContent='Enter your mobile number. We will send a 6-digit OTP on SMS / WhatsApp.';$('lm').textContent='Mobile number';$('sendBtn').textContent='Send OTP';}}
+function sendOtp(){if($('mobile').value.replace(/\D/g,'').length<10){alert('Enter your 10-digit mobile number.');return;}
+ $('otpBox').style.display='block';$('sendBtn').textContent='OTP sent — resend';$('otp').focus();}
+function verify(){if($('otp').value.replace(/\D/g,'').length!==6){alert('Enter the 6-digit OTP.');return;}
+ $('login').style.display='none';$('account').style.display='block';window.scrollTo(0,0);}
+function tab(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+</script></body></html>
