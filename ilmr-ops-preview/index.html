@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ILMR Verify — Operations Live (Preview) | Institute of Land Management and Research</title>
+<style>
+:root{--g:#06231b;--g2:#0d5c43;--gold:#d4af37;--gold2:#f0d47a;--maroon:#7a1f1f;--ivory:#f7f5ee;--ink:#101613;--mut:#5b665f;--line:#e6e1d2;--red:#b42318;--amber:#b54708;--blue:#175cd3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--ivory);color:var(--ink)}
+header{background:linear-gradient(135deg,#041a13,#0a3a2b);color:#fff;padding:22px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em}header p{margin:4px 0 0;color:#dcebe2}
+.badge{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;font-weight:900;border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.08em}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:800}.dot{width:10px;height:10px;border-radius:50%;background:#32d583;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #32d58366}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+main{max-width:1280px;margin:auto;padding:24px clamp(14px,3vw,36px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}.kpi b{font-size:32px;letter-spacing:-.03em;color:var(--g2);display:block}.kpi span{color:var(--mut);font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}.card .sub{color:var(--mut);margin:0 0 14px;font-size:14px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}tr.new{animation:flash 1.6s}@keyframes flash{from{background:#fff4cf}to{background:transparent}}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.p-new{background:#e0ebff;color:var(--blue)}.p-asg{background:#fef0c7;color:var(--amber)}.p-rev{background:#e6f4ea;color:var(--g2)}.p-law{background:#fde8e8;color:var(--maroon)}.p-done{background:#e6f4ea;color:var(--g2)}.p-wait{background:#f2f4f7;color:var(--mut)}
+.sla{height:7px;background:#eef0ea;border-radius:99px;overflow:hidden;min-width:74px}.sla i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--gold));border-radius:99px;transition:width 1s linear}
+.feed{display:flex;flex-direction:column;gap:0;max-height:520px;overflow:auto}
+.ev{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);animation:slide .45s}@keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.ev .ic{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:var(--ivory);border:1px solid var(--line)}
+.ev b{font-size:14px}.ev p{margin:2px 0 0;color:var(--mut);font-size:13px;line-height:1.5}.ev time{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+.expert{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.expert small{color:var(--mut);display:block}.load{margin-left:auto;text-align:right}.load b{font-size:18px}
+.btn{border:0;border-radius:13px;padding:12px 16px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00}
+.btn.alt{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.note{background:#fff8e6;border:1px solid #f0d47a;border-radius:16px;padding:14px 16px;line-height:1.6;font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.step{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.5}.step b{display:block;font-size:15px;margin-bottom:3px}
+footer{color:var(--mut);text-align:center;padding:26px;font-size:13px}
+</style></head><body>
+<header><div><h1>ILMR Verify — Operations Live</h1><p>Institute of Land Management and Research · Every enquiry tracked, nobody forgotten</p></div>
+<div style="display:flex;gap:12px;align-items:center"><span class="live"><span class="dot"></span>LIVE SIMULATION</span><span class="badge">PREVIEW — SAMPLE DATA</span></div></header>
+<main>
+<div class="controls">
+<button class="btn" onclick="newCase('consult')">+ New consultation enquiry</button>
+<button class="btn" onclick="newCase('seller')">+ New seller listing</button>
+<button class="btn" onclick="newCase('lawyer')">+ Advocate title opinion</button>
+<button class="btn alt" id="pauseBtn" onclick="togglePause()">Pause simulation</button>
+</div>
+<div class="kpis">
+<div class="kpi"><b id="kOpen">0</b><span>Open cases</span></div>
+<div class="kpi"><b id="kToday">0</b><span>Enquiries today</span></div>
+<div class="kpi"><b id="kAssign">—</b><span>Avg. assignment time</span></div>
+<div class="kpi"><b id="kSla">100%</b><span>Within SLA</span></div>
+<div class="kpi"><b id="kRev">₹0</b><span>Collections today</span></div>
+<div class="kpi"><b id="kLaw">0</b><span>With advocate panel</span></div>
+</div>
+<div class="card"><h2>How an enquiry moves</h2><p class="sub">Machines notify, remind and reconcile. Humans judge, approve badges and resolve disputes.</p>
+<div class="flow">
+<div class="step"><b>1 · Enquiry</b>Case ID created, consent + documents scoped</div>
+<div class="step"><b>2 · Payment</b>Gateway webhook confirms, receipt issued</div>
+<div class="step"><b>3 · Auto-assign</b>Service, language, geography, capacity</div>
+<div class="step"><b>4 · Expert review</b>SLA clock running, customer updated</div>
+<div class="step"><b>5 · Advocate (if needed)</b>Customer consents + pays, panel opinion tracked</div>
+<div class="step"><b>6 · Closure</b>Response in account, follow-ups auto-created</div>
+</div></div>
+<div class="grid"><div>
+<div class="card"><h2>Case queue — real time</h2><p class="sub">New cases appear at the top. SLA bars drain as the clock runs; follow-ups fire automatically before breach.</p>
+<table><thead><tr><th>Case</th><th>Service</th><th>Assigned to</th><th>Status</th><th>SLA</th></tr></thead><tbody id="queue"></tbody></table></div>
+<div class="card"><h2>Expert &amp; advocate panel</h2><p class="sub">Assignment respects language, specialisation and current load — nobody is overloaded silently.</p><div id="panel"></div></div>
+</div><div>
+<div class="card"><h2>Live activity</h2><p class="sub">Notifications, assignments, payments, SLA reminders and follow-ups as they happen.</p><div class="feed" id="feed"></div></div>
+<div class="note"><b>Honest boundary:</b> this is a simulation with sample names and numbers to show operational flow. No real enquiry, payment or document moves here. Live operations begin only after launch approvals.</div>
+</div></div>
+</main>
+<footer>ILMR Verify Operations Preview · Institute of Land Management and Research, Coimbatore · Sample data only</footer>
+<script>
+const $=id=>document.getElementById(id);
+const experts=[
+ {n:'Retd. Survey Officer A',r:'Survey & boundary · Tamil',c:'#0d5c43',load:2},
+ {n:'Land Records Expert B',r:'Patta / EC / FMB · Tamil + English',c:'#7a1f1f',load:1},
+ {n:'Records Specialist C',r:'A-Register & approvals · English',c:'#8a6414',load:0},
+ {n:'Advocate Panel — TN Property',r:'Title opinion · per-case',c:'#17456b',load:0}];
+const names=['Kavitha R., Coimbatore','Mohammed S., Pollachi','Priya N., Erode','Rajendran K., Tiruppur','Anitha V., Salem','Suresh M., Dubai (NRI)','Deepa L., Madurai','Arun P., Coimbatore'];
+const services={consult:['Document review','₹1,499',1499],call:['Consultation call','₹999',999],seller:['Seller listing 6 mo','₹3,999',3999],nri:['NRI review + video','₹2,499',2499],lawyer:['Advocate title opinion','₹9,999',9999]};
+let cases=[],seq=1000,today=0,revenue=0,paused=false,assignTimes=[];
+function now(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function feed(icon,title,text){const d=document.createElement('div');d.className='ev';
+ d.innerHTML=`<div class="ic">${icon}</div><div><b>${title}</b><p>${text}</p></div><time>${now()}</time>`;
+ $('feed').prepend(d);while($('feed').children.length>40)$('feed').lastChild.remove();}
+function renderPanel(){$('panel').innerHTML=experts.map(e=>`<div class="expert"><div class="ava" style="background:${e.c}">${e.n[0]}</div><div><b>${e.n}</b><small>${e.r}</small></div><div class="load"><b>${e.load}</b><small>active cases</small></div></div>`).join('');}
+function renderQueue(){$('queue').innerHTML=cases.slice(0,12).map(c=>`<tr class="${c.fresh?'new':''}"><td><b>${c.id}</b><br><small style="color:var(--mut)">${c.customer}</small></td><td>${c.service}<br><small style="color:var(--mut)">${c.fee}</small></td><td>${c.expert||'—'}</td><td><span class="pill ${c.cls}">${c.status}</span></td><td><div class="sla"><i style="width:${c.sla}%"></i></div><small style="color:var(--mut)">${c.slaText}</small></td></tr>`).join('');
+ $('kOpen').textContent=cases.filter(c=>c.status!=='Completed').length;
+ $('kToday').textContent=today;$('kRev').textContent='₹'+revenue.toLocaleString('en-IN');
+ $('kLaw').textContent=cases.filter(c=>c.status==='With advocate').length;
+ if(assignTimes.length)$('kAssign').textContent=Math.round(assignTimes.reduce((a,b)=>a+b)/assignTimes.length)+' sec';
+ renderPanel();}
+function newCase(kind){
+ const key=kind==='consult'?['consult','call','nri'][Math.floor(Math.random()*3)]:kind;
+ const [service,fee,amt]=services[key];const id='ILMR-'+(++seq);
+ const c={id,customer:names[Math.floor(Math.random()*names.length)],service,fee,amt,status:'New enquiry',cls:'p-new',expert:null,sla:100,slaText:'2 working days',fresh:true,kind:key};
+ cases.unshift(c);today++;renderQueue();
+ feed('📩','New enquiry '+id,`${c.customer} — ${service}. Consent recorded, documents scoped to this case.`);
+ setTimeout(()=>{if(paused)return;c.status='Payment confirmed';c.cls='p-asg';revenue+=amt;renderQueue();
+  feed('💳','Payment confirmed '+id,`UPI ${fee} via gateway webhook. GST receipt issued to customer.`);},1400);
+ setTimeout(()=>{if(paused)return;
+  const pool=key==='lawyer'?[experts[3]]:experts.slice(0,3);
+  const e=pool.sort((a,b)=>a.load-b.load)[0];e.load++;c.expert=e.n;
+  c.status=key==='lawyer'?'With advocate':'Expert review';c.cls=key==='lawyer'?'p-law':'p-rev';
+  assignTimes.push(38+Math.floor(Math.random()*50));renderQueue();
+  feed(key==='lawyer'?'⚖️':'👤',(key==='lawyer'?'Routed to advocate panel ':'Auto-assigned ')+id,
+   `${e.n} notified on WhatsApp + email. SLA clock started; customer updated.`);},3200);
+ setTimeout(()=>{c.fresh=false;renderQueue();},2200);
+ if(Math.random()<.55)setTimeout(()=>{if(paused)return;
+  feed('🔔','Follow-up created '+id,'SLA reminder scheduled. If unanswered in 4 working hours, duty manager is alerted automatically.');},6500);
+ if(Math.random()<.4)setTimeout(()=>{if(paused)return;c.status='Completed';c.cls='p-done';c.slaText='Delivered in SLA';
+  const e=experts.find(x=>x.n===c.expert);if(e&&e.load>0)e.load--;renderQueue();
+  feed('✅','Response delivered '+id,'Written findings in customer account. Review request and renewal follow-up created.');},12000+Math.random()*8000);
+}
+function togglePause(){paused=!paused;$('pauseBtn').textContent=paused?'Resume simulation':'Pause simulation';
+ feed(paused?'⏸️':'▶️',paused?'Simulation paused':'Simulation resumed','Operations view '+(paused?'held for discussion.':'running again.'));}
+setInterval(()=>{if(paused)return;cases.forEach(c=>{if(c.status!=='Completed'&&c.sla>4)c.sla-=0.4;});renderQueue();},1000);
+setInterval(()=>{if(!paused&&Math.random()<.75)newCase(['consult','consult','seller','lawyer'][Math.floor(Math.random()*4)]);},7000);
+feed('🟢','Operations console started','Sample simulation. Watch cases arrive, get assigned, and move to closure.');
+newCase('consult');setTimeout(()=>newCase('seller'),1800);setTimeout(()=>newCase('lawyer'),3600);
+renderQueue();
+</script></body></html>
