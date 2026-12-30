@@ -51,6 +51,8 @@ footer{color:var(--mut);text-align:center;padding:26px;font-size:13px}
 <div class="kpi"><b id="kSla">100%</b><span>Within SLA</span></div>
 <div class="kpi"><b id="kRev">₹0</b><span>Collections today</span></div>
 <div class="kpi"><b id="kLaw">0</b><span>With advocate panel</span></div>
+<div class="kpi"><b id="kCost">₹0</b><span>Surveyor cost today</span></div>
+<div class="kpi"><b id="kMargin">—</b><span>Gross margin today</span></div>
 </div>
 <div class="card"><h2>How an enquiry moves</h2><p class="sub">Machines notify, remind and reconcile. Humans judge, approve badges and resolve disputes.</p>
 <div class="flow">
@@ -67,6 +69,7 @@ footer{color:var(--mut);text-align:center;padding:26px;font-size:13px}
 <div class="card"><h2>Expert &amp; advocate panel</h2><p class="sub">Assignment respects language, specialisation and current load — nobody is overloaded silently.</p><div id="panel"></div></div>
 </div><div>
 <div class="card"><h2>Live activity</h2><p class="sub">Notifications, assignments, payments, SLA reminders and follow-ups as they happen.</p><div class="feed" id="feed"></div></div>
+<div class="card"><h2>Surveyor payouts — auto-managed</h2><p class="sub">Rate card by service, district and experience. Assignment picks the qualified surveyor with the best cost-to-quality fit inside SLA. Payouts accrue per completed case; TDS and travel allowance calculated automatically; weekly payout batch needs one human approval.</p><div id="payouts"></div></div>
 <div class="note"><b>Honest boundary:</b> this is a simulation with sample names and numbers to show operational flow. No real enquiry, payment or document moves here. Live operations begin only after launch approvals.</div>
 </div></div>
 </main>
@@ -74,23 +77,27 @@ footer{color:var(--mut);text-align:center;padding:26px;font-size:13px}
 <script>
 const $=id=>document.getElementById(id);
 const experts=[
- {n:'Retd. Survey Officer A',r:'Survey & boundary · Tamil',c:'#0d5c43',load:2},
- {n:'Land Records Expert B',r:'Patta / EC / FMB · Tamil + English',c:'#7a1f1f',load:1},
- {n:'Records Specialist C',r:'A-Register & approvals · English',c:'#8a6414',load:0},
- {n:'Advocate Panel — TN Property',r:'Title opinion · per-case',c:'#17456b',load:0}];
+ {n:'Retd. Survey Officer A',r:'Survey & boundary · Tamil · Coimbatore',c:'#0d5c43',load:2,rate:900,earn:0,quality:'4.9'},
+ {n:'Land Records Expert B',r:'Patta / EC / FMB · Tamil + English · Pollachi',c:'#7a1f1f',load:1,rate:750,earn:0,quality:'4.8'},
+ {n:'Records Specialist C',r:'A-Register & approvals · English · Erode',c:'#8a6414',load:0,rate:650,earn:0,quality:'4.7'},
+ {n:'Advocate Panel — TN Property',r:'Title opinion · per-case',c:'#17456b',load:0,rate:7000,earn:0,quality:'Panel'}];
 const names=['Kavitha R., Coimbatore','Mohammed S., Pollachi','Priya N., Erode','Rajendran K., Tiruppur','Anitha V., Salem','Suresh M., Dubai (NRI)','Deepa L., Madurai','Arun P., Coimbatore'];
 const services={consult:['Document review','₹1,499',1499],call:['Consultation call','₹999',999],seller:['Seller listing 6 mo','₹3,999',3999],nri:['NRI review + video','₹2,499',2499],lawyer:['Advocate title opinion','₹9,999',9999]};
-let cases=[],seq=1000,today=0,revenue=0,paused=false,assignTimes=[];
+let cases=[],seq=1000,today=0,revenue=0,paused=false,assignTimes=[],surveyorCost=0;
 function now(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function feed(icon,title,text){const d=document.createElement('div');d.className='ev';
  d.innerHTML=`<div class="ic">${icon}</div><div><b>${title}</b><p>${text}</p></div><time>${now()}</time>`;
  $('feed').prepend(d);while($('feed').children.length>40)$('feed').lastChild.remove();}
-function renderPanel(){$('panel').innerHTML=experts.map(e=>`<div class="expert"><div class="ava" style="background:${e.c}">${e.n[0]}</div><div><b>${e.n}</b><small>${e.r}</small></div><div class="load"><b>${e.load}</b><small>active cases</small></div></div>`).join('');}
+function renderPanel(){$('panel').innerHTML=experts.map(e=>`<div class="expert"><div class="ava" style="background:${e.c}">${e.n[0]}</div><div><b>${e.n}</b><small>${e.r} · ₹${e.rate.toLocaleString('en-IN')}/case · ★ ${e.quality}</small></div><div class="load"><b>${e.load}</b><small>active cases</small></div></div>`).join('');}
 function renderQueue(){$('queue').innerHTML=cases.slice(0,12).map(c=>`<tr class="${c.fresh?'new':''}"><td><b>${c.id}</b><br><small style="color:var(--mut)">${c.customer}</small></td><td>${c.service}<br><small style="color:var(--mut)">${c.fee}</small></td><td>${c.expert||'—'}</td><td><span class="pill ${c.cls}">${c.status}</span></td><td><div class="sla"><i style="width:${c.sla}%"></i></div><small style="color:var(--mut)">${c.slaText}</small></td></tr>`).join('');
  $('kOpen').textContent=cases.filter(c=>c.status!=='Completed').length;
  $('kToday').textContent=today;$('kRev').textContent='₹'+revenue.toLocaleString('en-IN');
  $('kLaw').textContent=cases.filter(c=>c.status==='With advocate').length;
  if(assignTimes.length)$('kAssign').textContent=Math.round(assignTimes.reduce((a,b)=>a+b)/assignTimes.length)+' sec';
+ $('kCost').textContent='₹'+surveyorCost.toLocaleString('en-IN');
+ $('kMargin').textContent=revenue?Math.round((revenue-surveyorCost)/revenue*100)+'%':'—';
+ $('payouts').innerHTML=experts.map(e=>`<div class="expert"><div><b>${e.n}</b><small>₹${e.rate.toLocaleString('en-IN')}/case · TDS 10% auto · travel by district slab</small></div><div class="load"><b>₹${e.earn.toLocaleString('en-IN')}</b><small>accrued today</small></div></div>`).join('')
+ +`<p style="color:var(--mut);font-size:13px;line-height:1.6">Cost guardrails: assignment blocked if expert fee exceeds 65% of case fee without manager approval · daily cost alert at budget cap · margin shown per case before closure.</p>`;
  renderPanel();}
 function newCase(kind){
  const key=kind==='consult'?['consult','call','nri'][Math.floor(Math.random()*3)]:kind;
@@ -104,7 +111,9 @@ function newCase(kind){
   const pool=key==='lawyer'?[experts[3]]:experts.slice(0,3);
   const e=pool.sort((a,b)=>a.load-b.load)[0];e.load++;c.expert=e.n;
   c.status=key==='lawyer'?'With advocate':'Expert review';c.cls=key==='lawyer'?'p-law':'p-rev';
-  assignTimes.push(38+Math.floor(Math.random()*50));renderQueue();
+  assignTimes.push(38+Math.floor(Math.random()*50));
+  const travel=key==='seller'?0:150;const cost=e.rate+travel;e.earn+=cost;surveyorCost+=cost;c.cost=cost;renderQueue();
+  feed('🧮','Cost locked '+id,`Expert fee ₹${e.rate.toLocaleString('en-IN')} + travel ₹${travel} = ₹${cost.toLocaleString('en-IN')} against case fee ${fee}. Margin ${Math.round((amt-cost)/amt*100)}%. Payout accrues on completion.`);
   feed(key==='lawyer'?'⚖️':'👤',(key==='lawyer'?'Routed to advocate panel ':'Auto-assigned ')+id,
    `${e.n} notified on WhatsApp + email. SLA clock started; customer updated.`);},3200);
  setTimeout(()=>{c.fresh=false;renderQueue();},2200);
