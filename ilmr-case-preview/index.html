@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ILMR Verify — Unified Case Journeys (Preview) | Institute of Land Management and Research</title>
+<style>
+:root{--g:#06231b;--g2:#0d5c43;--gold:#d4af37;--gold2:#f0d47a;--maroon:#7a1f1f;--ivory:#f7f5ee;--ink:#101613;--mut:#5b665f;--line:#e6e1d2;--blue:#175cd3;--amber:#b54708}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--ivory);color:var(--ink)}
+header{background:linear-gradient(135deg,#041a13,#0a3a2b);color:#fff;padding:24px clamp(16px,4vw,44px)}
+header h1{margin:0;font-size:clamp(24px,3.4vw,38px);letter-spacing:-.02em}header p{color:#dcebe2;margin:6px 0 0;line-height:1.6;max-width:820px}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;font-weight:900;border-radius:999px;padding:6px 13px;font-size:11px;letter-spacing:.08em;margin-bottom:12px}
+main{max-width:1240px;margin:auto;padding:24px clamp(14px,3vw,36px) 60px}
+.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+.sc{text-align:left;border:1px solid var(--line);background:#fff;border-radius:20px;padding:18px;cursor:pointer;transition:.2s}
+.sc:hover{transform:translateY(-3px)}.sc.on{border:2px solid var(--g2);box-shadow:0 14px 34px #06231b14}
+.sc b{font-size:17px;letter-spacing:-.01em}.sc p{color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0}.sc .tag{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.meta div{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:14px}.meta b{font-size:20px;display:block;letter-spacing:-.02em}.meta span{color:var(--mut);font-size:12.5px;font-weight:700}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}@media(max-width:760px){.lanes{grid-template-columns:repeat(2,1fr)}}
+.lane{border-radius:14px;padding:11px 13px;font-weight:850;font-size:13.5px;text-align:center}
+.l-cust{background:#e0ebff;color:var(--blue)}.l-sys{background:#fef0c7;color:var(--amber)}.l-sur{background:#e6f4ea;color:var(--g2)}.l-law{background:#fde8e8;color:var(--maroon)}
+.tl{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:118px 44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);opacity:.28;transition:.4s}
+.step.on{opacity:1}.step .who{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding-top:8px;text-align:right}
+.step .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:var(--ivory);border:1px solid var(--line)}
+.step.on .ic{box-shadow:0 8px 20px #06231b18}.step b{font-size:15.5px}.step p{margin:3px 0 0;color:var(--mut);font-size:14px;line-height:1.6}
+.step .cost{font-weight:850;color:var(--g2)}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00}
+.btn.alt{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.outcome{background:linear-gradient(135deg,#0a3a2b,#041a13);color:#fff;border-radius:18px;padding:18px 20px;line-height:1.65;margin-top:18px;display:none}
+.outcome b{color:var(--gold2)}
+.note{background:#fff8e6;border:1px solid #f0d47a;border-radius:16px;padding:14px 16px;line-height:1.6;font-size:14px;margin-top:18px}
+footer{color:var(--mut);text-align:center;padding:24px;font-size:13px}
+</style></head><body>
+<header><span class="badge">PREVIEW — SAMPLE SCENARIOS</span>
+<h1>One case. Four hands. No confusion.</h1>
+<p>Institute of Land Management and Research · ILMR Verify unified case journeys — customer, system, surveyor and lawyer on a single timeline, with cost and SLA visible at every step. Pick a scenario and press play.</p></header>
+<main>
+<div class="scenarios" id="scenarios"></div>
+<div class="card">
+<h2 id="title" style="margin:0;font-size:26px;letter-spacing:-.02em"></h2>
+<p id="story" style="color:var(--mut);line-height:1.65;margin:8px 0 0"></p>
+<div class="meta" id="meta"></div>
+<div class="lanes"><div class="lane l-cust">👨‍👩‍👧 Customer / Family</div><div class="lane l-sys">⚙️ ILMR Verify System</div><div class="lane l-sur">🧭 Surveyor / Expert</div><div class="lane l-law">⚖️ Advocate</div></div>
+<div class="controls"><button class="btn" onclick="play()">▶ Play case journey</button><button class="btn alt" onclick="stepOnce()">Next step</button><button class="btn alt" onclick="reset()">Reset</button></div>
+<div class="tl" id="tl"></div>
+<div class="outcome" id="outcome"></div>
+</div>
+<div class="note"><b>How to read this:</b> every scenario is one case file. The system never judges — it routes, reminds, records cost and keeps SLA. Surveyors judge records and ground truth. Advocates judge title. The family decides. Sample names, fees and timelines for preview only.</div>
+</main>
+<footer>ILMR Verify Unified Case Preview · Institute of Land Management and Research, Coimbatore</footer>
+<script>
+const S=[
+{id:'clean',tag:'Buyer · Clean case',color:'#0d5c43',title:'1. Clean purchase — everything matches',
+story:'A Coimbatore family is buying a 5-cent plot. Patta, EC, FMB and deed all agree. They want confidence before paying the advance.',
+meta:[['Case fee','₹1,499'],['Expert cost','₹800'],['Margin','47%'],['SLA','2 working days']],
+steps:[
+['cust','📩','Family submits documents','Patta, EC, FMB and sale deed uploaded after mobile-OTP sign-in. Consent recorded; documents visible only to the assigned expert.'],
+['sys','💳','Payment confirmed','UPI ₹1,499 confirmed by gateway webhook. GST receipt issued, Case ID created, SLA clock starts.'],
+['sys','🧮','Auto-assignment + cost lock','Records expert (Tamil, Coimbatore) assigned by capacity and quality. Expert fee ₹650 + travel ₹150 locked; margin visible before work begins.'],
+['sur','🔍','Cross-check completed','Survey number, subdivision, owner name and extent match across all four documents. Status: Document Matched on every check.'],
+['sys','📱','Family updated','WhatsApp: “Your report is ready.” Report delivered inside the family account — no loose PDFs on chat.'],
+['sur','📞','Expert call','15-minute Tamil call walks the family through findings and the one remaining step: advocate check before registration, if they wish.']],
+outcome:'<b>Outcome:</b> Family pays the advance with eyes open. No advocate needed unless they choose one. Case closed in SLA, payout accrues to the expert automatically.'},
+{id:'ec',tag:'Buyer · Mismatch',color:'#b42318',title:'2. EC shows a hidden loan — advocate enters',
+story:'A Pollachi buyer finds the seller “forgot” a bank loan. The EC carries a mortgage entry the seller never mentioned.',
+meta:[['Case fee','₹1,499 + ₹9,999'],['Expert + advocate cost','₹7,950'],['Margin','31%'],['SLA','2 + 3 working days']],
+steps:[
+['cust','📩','Buyer submits documents','Deed copy and EC uploaded. Buyer note: “Seller says loan is closed.”'],
+['sur','⚠️','Mismatch flagged','EC shows an active mortgage entry with no discharge recorded. Status: Mismatch — Manual Check Required. Report refuses to call this clean.'],
+['sys','🛑','Advance warning issued','System sends plain-language alert: do not pay advance until discharge is proven. Follow-up task created.'],
+['cust','✅','Buyer consents to advocate','Title-opinion option offered with fixed fee ₹9,999. Buyer consents and pays separately — land money never touches ILMR.'],
+['law','⚖️','Advocate opinion','Empanelled TN property advocate reviews EC, deed chain and discharge requirements; opinion uploaded to buyer account within SLA.'],
+['sys','🧾','Cost + payout settled','Expert ₹800 and advocate ₹7,150 accrued with TDS calculated. Weekly payout batch queued for one human approval.']],
+outcome:'<b>Outcome:</b> Buyer pauses the deal until the seller produces the discharge certificate. One honest flag saved a family from buying someone else’s loan.'},
+{id:'patta',tag:'Family · Name mismatch',color:'#b54708',title:'3. Patta in father’s name — inheritance path',
+story:'A daughter in Erode wants to sell ancestral land. Patta still stands in her late father’s name; siblings live in three cities.',
+meta:[['Case fee','₹1,999'],['Expert cost','₹900'],['Margin','55%'],['SLA','3 working days']],
+steps:[
+['cust','📩','Family submits what they have','Old Patta, death certificate copy, family details. Documents incomplete — and that is fine.'],
+['sur','🧭','Records diagnosis','Expert maps the gap: legal-heir certificate, name transfer (Patta mutation) and sibling consent needed before any sale.'],
+['sys','📋','Checklist issued','Step-by-step Tamil checklist with offices, order and expected effort. Follow-up reminders scheduled so the case never goes cold.'],
+['law','⚖️','Advocate confirms path','Short advocate review confirms inheritance documentation route and flags one sibling signature that must be registered, not just signed.'],
+['cust','👨‍👩‍👧','Family decision call','All siblings join one call. Same report, same facts, no telephone-game distortion.'],
+['sys','🔁','Case kept warm','Monthly follow-up until mutation completes, then seller listing opens with documents already verified.']],
+outcome:'<b>Outcome:</b> A stuck family matter becomes a sequenced plan. When the land lists, it lists verified — and sells faster.'},
+{id:'boundary',tag:'Seller · Boundary dispute',color:'#7a1f1f',title:'4. Boundary stone vs FMB — surveyor on ground',
+story:'A Tiruppur seller’s neighbour claims two feet of frontage. The stone on the ground and the line on the FMB disagree.',
+meta:[['Case fee','₹2,999'],['Surveyor cost','₹1,650'],['Margin','45%'],['SLA','5 working days']],
+steps:[
+['cust','📩','Seller requests field verification','FMB sketch and deed uploaded; dispute described honestly — the system rewards honesty, it does not punish it.'],
+['sys','🧮','Surveyor matched by district','Licensed surveyor near Tiruppur assigned; rate card + travel slab locked, visit scheduled with both parties informed.'],
+['sur','📐','Field measurement','Total-station measurement against FMB and survey stones. Photos and measurements attached to the case file, not to a personal phone.'],
+['sur','🧭','Expert finding','Encroachment of 0.6 m confirmed on the neighbour side; restoration path and government re-survey option explained in plain Tamil.'],
+['law','⚖️','Advocate letter (optional)','Seller chooses an advocate notice citing the measured finding. Letter tracked in the same case file.'],
+['sys','🏷️','Badge decision','“Surveyor Reviewed” badge issued only for the measured portion, with the dispute disclosed on the listing. No silent clean-up.']],
+outcome:'<b>Outcome:</b> Dispute becomes measured fact. Buyer sees exactly what is settled and what is not — trust preserved on all sides.'},
+{id:'nri',tag:'NRI · Remote family',color:'#175cd3',title:'5. NRI son, parents in Madurai — one report',
+story:'A son in Dubai is funding a plot purchase. His parents will visit the land; he will read every document from abroad.',
+meta:[['Case fee','₹2,499'],['Expert cost','₹950'],['Margin','62%'],['SLA','2 working days']],
+steps:[
+['cust','🌍','NRI submits from Dubai','Documents uploaded at midnight IST; parents added as family viewers with their own OTP sign-in.'],
+['sys','🕐','Evening slot auto-offered','System detects NRI case and offers Gulf-friendly call timings. WhatsApp updates go to both son and parents.'],
+['sur','🔍','Document cross-check','Approval status checked: layout approval exists but covers only part of the survey number — flagged precisely, not vaguely.'],
+['law','⚖️','Advocate confirms approval scope','Short opinion confirms which plots are covered and what regularisation would require.'],
+['cust','📞','Three-way family call','Son, parents and expert on one video call. Parents ask ground questions; son asks paper questions; one shared truth.'],
+['sys','✅','Decision recorded','Family chooses an approved plot in the same layout. Case closed with full audit trail for future registration.']],
+outcome:'<b>Outcome:</b> Distance stopped being a risk. The family decided together, on evidence, without anyone flying home.'},
+{id:'seller',tag:'Seller · Verified listing',color:'#8a6414',title:'6. Seller earns the badge — marketplace entry',
+story:'A Salem seller wants serious buyers, not time-pass enquiries. He submits documents before listing, not after.',
+meta:[['Listing fee','₹3,999 / 6 mo'],['Verification cost','₹750'],['Margin','81%'],['SLA','3 working days']],
+steps:[
+['cust','📩','Seller submits for verification','ID, Patta, EC, FMB uploaded. Price kept private by choice — verification does not need it.'],
+['sys','🛡️','Duplicate + fraud checks','Property identity checked against existing listings; document consistency scored before human review.'],
+['sur','🔍','Expert cross-check','All checks matched. Badge set approved: Seller ID Verified + Documents Cross-Checked + Official Record Match.'],
+['sys','🏷️','Listing goes live','Badges display with exact check disclosure and date. Enquiries require buyer sign-in — no anonymous spam.'],
+['cust','🤝','Serious enquiry arrives','Buyer enquiry routed with case history; seller responds inside the platform, contact details shared only on acceptance.'],
+['sys','🔁','Renewal + recheck','Before subscription renewal, EC is rechecked. A badge is a living status, not a one-time sticker.']],
+outcome:'<b>Outcome:</b> Verified land, serious buyers, and a badge that still means something six months later.'}];
+let cur=S[0],idx=0,timer=null;
+const $=id=>document.getElementById(id);
+function renderScenarios(){$('scenarios').innerHTML=S.map(s=>`<button class="sc ${s.id===cur.id?'on':''}" onclick="pick('${s.id}')"><span class="tag" style="color:${s.color}">${s.tag}</span><br><b>${s.title}</b><p>${s.story}</p></button>`).join('');}
+function pick(id){cur=S.find(s=>s.id===id);reset();renderScenarios();}
+function reset(){clearInterval(timer);idx=0;$('outcome').style.display='none';
+ $('title').textContent=cur.title;$('story').textContent=cur.story;
+ $('meta').innerHTML=cur.meta.map(m=>`<div><b>${m[1]}</b><span>${m[0]}</span></div>`).join('');
+ const who={cust:'Customer',sys:'System',sur:'Surveyor',law:'Advocate'};
+ $('tl').innerHTML=cur.steps.map((s,i)=>`<div class="step" id="st${i}"><div class="who">${who[s[0]]}</div><div class="ic">${s[1]}</div><div><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join('');}
+function stepOnce(){if(idx<cur.steps.length){$('st'+idx).classList.add('on');$('st'+idx).scrollIntoView({behavior:'smooth',block:'center'});idx++;}
+ if(idx>=cur.steps.length){const o=$('outcome');o.innerHTML=cur.outcome;o.style.display='block';clearInterval(timer);}}
+function play(){reset();timer=setInterval(stepOnce,1500);stepOnce();}
+renderScenarios();reset();
+</script></body></html>
